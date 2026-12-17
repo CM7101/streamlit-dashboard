@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: streamlit-dashboard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: streamlit-dashboard
+  template:
+    metadata:
+      labels:
+        app: streamlit-dashboard
+    spec:
+      containers:
+        - name: streamlit
+          image: 4techcameroun/aca26:mangeh-rayan-baah-cm710-IUC23E0083290
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8501
